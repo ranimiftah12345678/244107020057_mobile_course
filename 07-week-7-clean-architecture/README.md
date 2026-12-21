@@ -27,7 +27,7 @@ Merefactor project Minggu 5 (Offline Notes) menjadi **Clean Architecture feature
 ├── lib/
 │   ├── main.dart
 │   ├── core/
-│   │   ├── failures.dart              # sealed Failure (LocalFailure, NetworkFailure)
+│   │   ├── failures.dart              # Failure (Local, Network, Validation)
 │   │   └── providers.dart             # Riverpod DI wiring
 │   └── features/
 │       └── notes/
@@ -163,9 +163,11 @@ rg "abstract class NoteRepository" lib/
 
 ### Test & Analyze
 
-| `flutter analyze` | `flutter test` |
+| `flutter analyze` | `flutter test` (screenshot awal) |
 |---|---|
 | ![analyze](Screenshots/04-flutter-analyze.png) | ![test](Screenshots/05-flutter-test.png) |
+
+Screenshot test yang tersedia dibuat sebelum test validasi judul ditambahkan. Setelah perbaikan review Week 8, hasil terbaru yang dijalankan adalah **18/18 test lulus**; bukti output dan prosesnya dicatat pada [laporan Week 8](../08-week-8-mid-project-review/README.md).
 
 ## 8. Pengujian
 

@@ -124,7 +124,7 @@ rg "abstract class NoteRepository" lib/
 
 ## Checklist Implementasi
 
-- [x] `core/failures.dart`: sealed class `Failure` → `LocalFailure`, `NetworkFailure` (domain murni)
+- [x] `core/failures.dart`: sealed class `Failure` → `LocalFailure`, `NetworkFailure`, `ValidationFailure` (domain murni)
 - [x] `domain/entities/note.dart`: entity tanpa `toMap`/`fromMap`
 - [x] `domain/repositories/note_repository.dart`: interface kontrak dengan record return type
 - [x] `domain/usecases/note_usecases.dart`: `GetNotes`, `AddNote`, `DeleteNote`, `SyncNotes`
