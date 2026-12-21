@@ -1,130 +1,148 @@
-# Week 9 - AI-Assisted Development (Vibe Coding)
+# Week 9 - AI-Assisted Development
 
-**Nama:** Rani Miftahus Saadah
-**NIM:** 244107020057
-**Kelas:** TI_3F
-**Mata Kuliah:** Pemrograman Mobile
-**Fitur:** Search/filter judul catatan dan empty state
+> **Fitur utama:** pencarian judul catatan dengan empty state.
+
+## Identitas
+
+| Keterangan | Isi |
+|---|---|
+| Nama | Rani Miftahus Saadah |
+| NIM | 244107020057 |
+| Kelas | TI_3F |
+| Mata kuliah | Pemrograman Mobile |
+| Project | Clean Notes |
+
+## Status Pengerjaan
+
+| Pemeriksaan | Hasil |
+|---|---|
+| Static analysis | PASS - No issues found |
+| Automated test | PASS - 26 tests passed |
+| Format source dan test | PASS - 0 files changed |
+| Uji manual | PASS - 3 skenario dengan screenshot |
 
 ---
 
-## 1. Tujuan Praktikum
+## 1. Tujuan
 
-Praktikum ini menggunakan AI sebagai alat bantu, bukan pengganti verifikasi developer. Targetnya adalah menerapkan alur **Prompt -> Generate -> Verify -> Test -> Refactor -> Explain**, mengenali halusinasi AI, menempatkan filter pada domain, dan membuktikan hasil dengan analysis, unit test, widget test, serta uji manual.
+Praktikum ini menerapkan alur:
+
+```text
+Prompt -> Generate -> Verify -> Test -> Refactor -> Explain
+```
+
+Tujuan praktikum:
+
+- membuat search judul catatan secara real-time;
+- memverifikasi output AI terhadap kode project;
+- menemukan dan memperbaiki usulan AI yang tidak tepat;
+- menguji fitur dengan unit test, widget test, dan uji manual.
 
 Referensi: [Codelab Week 9](https://jti-polinema.github.io/flutter-codelab/09-minggu-9-ai-assisted-development-vibe-coding/index.html).
 
 ## 2. Konteks Project Awal
 
-Project awal adalah **Clean Notes** dari Week 7/8 dengan feature-first Clean Architecture, entity `Note`, repository/datasource SQLite, Riverpod, GoRouter, serta operasi tambah, baca, hapus, dan sinkronisasi catatan.
+Project awal adalah aplikasi **Clean Notes** dari Week 7/8 dengan feature-first Clean Architecture, entity `Note`, repository SQLite, Riverpod, GoRouter, serta operasi tambah, baca, hapus, dan sinkronisasi catatan.
 
 ### Batas perubahan
 
 | Bagian | Keputusan |
 |---|---|
-| Fitur | Pencarian berdasarkan judul catatan |
-| Perilaku | Case-insensitive, partial match, query kosong menampilkan semua |
-| Empty state | Tampil ketika query tidak menghasilkan catatan |
-| Filter | `lib/features/notes/domain/usecases/search_notes.dart` |
-| Query state | `searchQueryProvider` di `lib/core/providers.dart` |
-| UI | Search bar pada `AppBar.bottom` |
-| Tidak diubah | Kontrak repository dan skema database |
-| Dependency | Domain tidak mengimpor Flutter, Riverpod, atau SQLite |
+| Search berdasarkan | Judul catatan |
+| Pencocokan | Case-insensitive dan partial match |
+| Query kosong | Menampilkan semua catatan |
+| Query tidak cocok | Menampilkan empty state |
+| Layer filter | Domain use case |
+| Database call dari UI | Tidak diperbolehkan |
+| Kontrak repository | Tidak diubah |
 
-Fitur dibuat kecil agar setiap usulan AI dapat dibaca, diverifikasi, dan diuji secara terisolasi.
+## 3. Implementasi
 
-## 3. Implementasi Akhir
+Fitur yang dibuat:
 
-Fitur akhir terdiri dari search bar real-time, pencarian case-insensitive, trimming whitespace, clear button, empty state, serta propagasi loading/error.
+1. search bar real-time pada `AppBar.bottom`;
+2. filter judul dengan `trim()` dan `toLowerCase()`;
+3. clear button ketika query tidak kosong;
+4. empty state untuk query yang tidak menghasilkan catatan;
+5. loading dan error tetap diteruskan melalui `AsyncValue`.
+
+### Alur data
 
 ```text
-TextField -> searchQueryProvider -> filteredNotesProvider
-         -> SearchNotes.call() -> NotesPage
+TextField
+    -> searchQueryProvider
+    -> filteredNotesProvider
+    -> SearchNotes.call()
+    -> NotesPage
 ```
 
-| File | Peran |
+### File utama
+
+| File | Fungsi |
 |---|---|
-| `lib/features/notes/domain/usecases/search_notes.dart` | Filter murni berdasarkan judul |
-| `lib/core/providers.dart` | Query provider dan derived provider |
+| `lib/core/providers.dart` | Query state dan provider hasil filter |
+| `lib/features/notes/domain/usecases/search_notes.dart` | Logika filter murni |
 | `lib/features/notes/presentation/pages/notes_page.dart` | Search bar dan empty state |
-| `test/search_filter_test.dart` | Unit test perilaku filter |
+| `test/search_filter_test.dart` | Unit test search dan filter |
 | `test/widget_test.dart` | Widget test empty state |
 
-`filteredNotesProvider` menggunakan `AsyncValue<List<Note>>`, sehingga loading dan error dari `noteListProvider` tidak berubah menjadi list kosong.
-
-## 4. Workflow AI: Prompt -> Generate -> Verify -> Test -> Refactor -> Explain
+## 4. Workflow AI
 
 ### 4.1 Prompt
 
-Prompt menggunakan formula lima slot: peran, konteks, tugas, batasan, dan output. Prompt lengkap dan output awal tersimpan di [`docs/ai-log.md`](docs/ai-log.md).
+Prompt menggunakan formula lima slot: peran, konteks, tugas, batasan, dan output. Prompt lengkap tersimpan di [`docs/ai-log.md`](docs/ai-log.md).
 
 ```text
-Peran: senior Flutter dev.
+Peran: senior Flutter developer.
 Konteks: feature-first Clean Architecture, presentation -> domain <- data,
-Riverpod, GoRouter, SQLite, dan entity Note(id, title, body, updatedAt, dirty).
-Use case lain memakai record yang membawa data dan Failure.
+Riverpod, GoRouter, SQLite, dan entity Note. Use case lain menggunakan
+record yang membawa data dan Failure.
 Tugas: tambah search judul case-insensitive dan empty state.
-Batas: jangan ubah repository/datasource; filter murni di domain; widget tidak
-boleh memanggil SQLite; pertahankan loading/error.
+Batasan: jangan ubah repository atau datasource; filter di domain; widget tidak
+boleh memanggil SQLite; pertahankan loading dan error state.
 Output: use case, provider, perubahan NotesPage, unit test, widget test,
-dan cara verifikasi.
+dan langkah verifikasi.
 ```
 
 ### 4.2 Generate
 
-AI membuat draft `SearchNotes`, `searchQueryProvider`, `filteredNotesProvider`, search bar, dan test dasar. Draft tidak langsung diterima karena return type use case dan tipe derived provider perlu diverifikasi.
+AI menghasilkan draft `SearchNotes`, `searchQueryProvider`, `filteredNotesProvider`, search bar, dan test dasar. Draft tidak langsung diterima karena harus dibandingkan dengan kontrak project dan diuji.
 
 ### 4.3 Verify
 
-| Pemeriksaan | Bukti | Keputusan |
+| Pemeriksaan | Bukti | Hasil |
 |---|---|---|
-| Kontrak use case | Dibandingkan dengan `note_usecases.dart` | Record dengan `Failure` dipertahankan |
-| Dependency domain | Import `search_notes.dart` | Hanya entity dan failure |
-| Async state | Tipe `noteListProvider` dan `whenData` | Loading/error tetap tersedia |
-| Filter | Test kosong, spasi, partial, case, tidak cocok | Lulus |
-| Empty state | Widget test query `zzz` | Lulus |
-| UI | Uji manual tiga query | Sesuai screenshot |
+| Dependency domain | Import `search_notes.dart` | Tidak ada import Flutter atau database |
+| Kontrak use case | Dibandingkan dengan use case lain | Pola `Failure` dipertahankan |
+| Async state | Periksa `noteListProvider` dan `whenData` | Loading dan error tetap tersedia |
+| Filter | Unit test untuk semua variasi query | Lulus |
+| Empty state | Widget test dengan query `zzz` | Lulus |
 
-### 4.4 Test
+### 4.4 Refactor
 
-Perintah yang dijalankan:
-
-```text
-flutter analyze
-flutter test
-dart format --output=none --set-exit-if-changed lib test
-```
-
-Hasil aktual: `flutter analyze` **No issues found**, `flutter test` **All tests passed (26 tests)**, dan format check menghasilkan **0 perubahan**.
-
-| File | Cakupan | Hasil |
-|---|---|---:|
-| `search_filter_test.dart` | Filter dan use case | 10 lulus |
-| `clean_arch_test.dart` | Model, use case, repository in-memory, sync | 13 lulus |
-| `widget_test.dart` | Entity dan empty state `NotesPage` | 3 lulus |
-| **Total** |  | **26 lulus** |
-
-### 4.5 Refactor
-
-1. Filter ditempatkan di use case domain murni.
-2. `SearchNotes.call()` diubah ke `({List<Note> results, Failure? failure})`.
-3. Provider hasil diubah ke `Provider<AsyncValue<List<Note>>>` dengan `whenData`.
+1. Filter dipindahkan ke domain use case.
+2. Return type `SearchNotes.call()` disesuaikan dengan pola `Failure` project.
+3. Provider hasil menggunakan `AsyncValue<List<Note>>` dan `whenData`.
 4. Search bar ditempatkan di `AppBar.bottom` dan tidak memanggil database.
-5. Test dasar AI diperluas dengan whitespace, case, partial match, immutability, dan widget empty state.
+5. Test ditambah untuk whitespace, case, partial match, immutability, dan empty state.
 
-### 4.6 Explain
+### 4.5 Explain
 
-Filter adalah aturan bisnis sehingga berada di domain. `trim()` dan `toLowerCase()` memenuhi perilaku query. `AsyncValue` dipertahankan karena loading, data kosong, dan error adalah keadaan berbeda. Empty state membedakan “tidak ada hasil pencarian” dari “belum ada catatan”.
+Filter adalah aturan aplikasi sehingga berada di domain. `AsyncValue` dipertahankan karena loading, data kosong, dan error adalah kondisi yang berbeda. UI hanya mengubah query dan menampilkan state dari provider.
 
 ## 5. Halusinasi AI dan Keputusan
 
-### Temuan 1: return type use case
+### Temuan 1 - Return type use case
 
-AI mengusulkan `List<Note> call(...)` langsung. Perbandingan dengan use case lain membuktikan project memakai record dengan `Failure?`; return list langsung memutus pola error handling.
+AI mengusulkan `SearchNotes.call()` mengembalikan `List<Note>` langsung. Setelah dibandingkan dengan use case lain, project menggunakan record yang membawa data dan `Failure?`.
 
-**Keputusan:** algoritma filter diterima, tetapi return type ditolak dan direfactor ke record `results`/`failure`.
+**Keputusan:** algoritma filter diterima, tetapi return type direfactor menjadi:
 
-### Temuan 2: loading state
+```dart
+({List<Note> results, Failure? failure})
+```
+
+### Temuan 2 - Loading state
 
 AI mengusulkan:
 
@@ -132,64 +150,101 @@ AI mengusulkan:
 final notes = ref.watch(noteListProvider).value ?? [];
 ```
 
-`noteListProvider` adalah `AsyncNotifierProvider`; ketika loading, `value` dapat null. Fallback list kosong menyembunyikan perbedaan loading dan data kosong.
+Saat provider masih loading, `value` dapat bernilai null. Fallback `[]` menyamarkan loading sebagai data kosong dan dapat menghilangkan error state.
 
-**Keputusan:** provider ditulis ulang sebagai `Provider<AsyncValue<List<Note>>>` dengan `whenData`.
+**Keputusan:** usulan ditolak. Provider akhir menggunakan `AsyncValue<List<Note>>` dan `whenData`.
 
-| Bagian | Keputusan | Alasan |
-|---|---|---|
-| Algoritma filter | Terima | Sesuai kebutuhan dan lulus test |
-| Return `List<Note>` langsung | Tolak + refactor | Tidak konsisten dengan error handling |
-| `searchQueryProvider` | Terima | Idiomatik Riverpod |
-| `.value ?? []` | Tolak + tulis ulang | Menelan loading/error |
-| Search bar dasar | Terima + refactor | Ditambah clear button dan AppBar.bottom |
-| Test AI dasar | Terima sebagai awal + tambah | Cakupan awal belum cukup |
+Detail output awal, bukti, akar masalah, dan keputusan terdapat di [`docs/ai-log.md`](docs/ai-log.md).
 
-Detail prompt, output, bukti, dan keputusan: [`docs/ai-log.md`](docs/ai-log.md).
+## 6. Pengujian Otomatis
 
-## 6. Uji Manual dan Screenshot
+Perintah:
 
-Uji dilakukan pada perangkat Redmi Note 10.
+```text
+flutter analyze
+flutter test
+dart format --output=none --set-exit-if-changed lib test
+```
 
-| Skenario | Langkah | Hasil | Bukti |
-|---|---|---|---|
-| Query kosong | Buka halaman tanpa mengetik | Semua catatan tampil; database kosong menampilkan pesan awal | [`01-empty-search.jpg`](Screenshots/01-empty-search.jpg) |
-| Query cocok | Ketik `Clean` | Catatan yang cocok tampil dan clear button muncul | [`02-search-results.jpg`](Screenshots/02-search-results.jpg) |
-| Query tidak cocok | Ketik `zzz` | Empty state menampilkan judul query | [`03-empty-state-query.jpg`](Screenshots/03-empty-state-query.jpg) |
+Hasil:
 
-Screenshot terminal pada folder `Screenshots/` dipertahankan sebagai arsip. Status terbaru yang menjadi acuan adalah hasil command pada bagian Test.
+| File | Cakupan | Jumlah |
+|---|---|---:|
+| `search_filter_test.dart` | Filter dan use case | 10 |
+| `clean_arch_test.dart` | Model, repository, dan sync | 13 |
+| `widget_test.dart` | Entity dan empty state | 3 |
+| **Total** |  | **26 lulus** |
 
-## 7. Cara Menjalankan
+## 7. Uji Manual dan Screenshot
+
+Uji dilakukan pada aplikasi Clean Notes di perangkat Redmi Note 10.
+
+### 7.1 Query kosong
+
+Halaman dibuka tanpa mengetik query. Kondisi awal aplikasi tampil.
+
+![Query kosong](Screenshots/01-empty-search.jpg)
+
+*Gambar 1. Halaman awal dengan search bar kosong.*
+
+### 7.2 Query cocok
+
+Query `Clean` menampilkan catatan yang cocok dan clear button.
+
+![Query cocok](Screenshots/02-search-results.jpg)
+
+*Gambar 2. Hasil pencarian dengan query Clean.*
+
+### 7.3 Query tidak cocok
+
+Query `zzz` menampilkan empty state dengan query yang sedang digunakan.
+
+![Query tidak cocok](Screenshots/03-empty-state-query.jpg)
+
+*Gambar 3. Empty state ketika tidak ada judul yang cocok.*
+
+## 8. Cara Menjalankan
 
 ```text
 cd 09-week-9-ai-assisted-development
 flutter pub get
 flutter run
+```
+
+Verifikasi:
+
+```text
 flutter test
 flutter analyze
 dart format --output=none --set-exit-if-changed lib test
 ```
 
-## 8. Refleksi
+## 9. Refleksi
 
-**Halusinasi dan pembuktian.** Ditemukan return type `List<Note>` yang tidak sesuai pola record project dan provider `.value ?? []` yang menyembunyikan loading. Keduanya dibuktikan dengan membandingkan use case/tipenya, kemudian direfactor dan diuji.
+### Halusinasi yang ditemukan
 
-**Prompt paling membantu.** Prompt lima slot yang menyebut struktur folder, entity, dependency rule, kontrak error, dan larangan database call dari widget.
+Ditemukan return type use case yang tidak sesuai pola `Failure` dan provider list biasa yang menghilangkan loading state. Keduanya dibuktikan dengan membaca kontrak kode project dan diperbaiki sebelum final.
 
-**Refactor utama.** Filter dipindahkan ke `SearchNotes` di domain dan derived provider dipertahankan sebagai `AsyncValue<List<Note>>`.
+### Prompt yang paling membantu
 
-**Keputusan tersulit.** Menolak provider list biasa karena lebih pendek tetapi mengorbankan loading/error. Konsistensi arsitektur lebih penting daripada kode singkat.
+Prompt dengan konteks folder, entity, dependency rule, kontrak error, dan batasan database call dari widget paling membantu.
 
-**Pelajaran.** AI baik untuk boilerplate dan draft test, tetapi setiap API, kontrak layer, dan asumsi async harus diverifikasi dengan kode nyata serta test.
+### Refactor utama
 
-## 9. Kesimpulan
+Filter dipindahkan ke domain use case dan provider hasil dipertahankan sebagai `AsyncValue<List<Note>>`.
 
-Fitur search judul catatan berhasil ditambahkan dengan case-insensitive, query kosong, partial match, clear button, dan empty state. Logika filter berada di domain dan status async tetap terjaga. Workflow AI, temuan halusinasi, keputusan terima/tolak, test, dan uji manual sudah terdokumentasi.
+### Keputusan tersulit
 
-Verifikasi akhir: **`flutter analyze` bersih**, **26 test lulus**, format source/test bersih, dan tiga skenario manual memiliki screenshot.
+Provider `List<Note>` ditolak walaupun lebih pendek karena dapat menyembunyikan loading dan error. Konsistensi state lebih penting daripada kode singkat.
 
-## 10. Dokumentasi Pendukung
+## 10. Kesimpulan
 
-- [`docs/ai-log.md`](docs/ai-log.md) - prompt, output awal, verifikasi, halusinasi, keputusan, dan refleksi.
-- [`docs/ai_challenge.md`](docs/ai_challenge.md) - ringkasan workflow codelab.
-- [`Screenshots/`](Screenshots/) - bukti uji manual dan arsip output command.
+Fitur search judul catatan berhasil dibuat dengan case-insensitive search, partial match, query kosong, clear button, dan empty state. Logika filter berada di domain dan status async tetap terjaga.
+
+Hasil akhir: `flutter analyze` bersih, 26 test lulus, format source bersih, dan tiga skenario uji manual terdokumentasi dengan screenshot.
+
+## Dokumentasi Pendukung
+
+- [`docs/ai-log.md`](docs/ai-log.md) - prompt, output awal, bukti verifikasi, keputusan, dan refleksi.
+- [`docs/ai_challenge.md`](docs/ai_challenge.md) - ringkasan workflow AI.
+- [`Screenshots/`](Screenshots/) - bukti uji manual dan output command.
