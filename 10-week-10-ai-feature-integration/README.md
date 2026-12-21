@@ -192,7 +192,18 @@ Untuk memakai Gemini secara nyata:
 
 Tanpa API key, aplikasi tetap dapat dijalankan dan memakai fallback lokal saat pertanyaan dikirim.
 
-## 9. Refleksi
+## 9. Bukti Tampilan Aplikasi
+
+Screenshot dibuat menggunakan Flutter widget golden test pada surface **393 x 852 px**, yang menyerupai ukuran layar Android. Screenshot merender widget aplikasi yang sama dan tidak menggunakan API key nyata.
+
+| Tampilan | Bukti |
+|---|---|
+| Clean Notes | [`docs/screenshots/01-clean-notes-widget.png`](docs/screenshots/01-clean-notes-widget.png) |
+| AI Assistant | [`docs/screenshots/02-ai-assistant-widget.png`](docs/screenshots/02-ai-assistant-widget.png) |
+
+Screenshot AI Assistant menunjukkan halaman chat sebelum API key disimpan. Saat pertanyaan dikirim tanpa key, aplikasi menggunakan fallback lokal dan menampilkan label `Mode offline`. Golden test menggunakan data note fake untuk menghindari database dan API nyata.
+
+## 10. Refleksi
 
 ### Fitur AI yang dipilih
 
@@ -210,7 +221,7 @@ Jika key tidak ada, jaringan gagal, timeout, status HTTP gagal, atau response ko
 
 Fitur AI membutuhkan loading state, pesan error yang ramah, batas panjang response, dan fallback. UX tidak boleh bergantung pada API yang selalu online.
 
-## 10. Kesimpulan
+## 11. Kesimpulan
 
 AI Assistant berhasil diintegrasikan ke Clean Notes dengan pemisahan presentation, domain, dan data. Implementasi menggunakan system prompt, user prompt, secure storage, validasi response, timeout, dan fallback lokal. API key serta data sensitif tidak dimasukkan ke repository.
 

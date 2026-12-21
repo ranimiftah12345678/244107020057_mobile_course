@@ -137,3 +137,12 @@ dart format     -> 0 files changed
 - **Perlindungan privasi:** key disimpan di secure storage; database notes tidak dikirim otomatis; prompt melarang data pribadi.
 - **Fallback:** `LocalAiFallback` memberi jawaban aman dan label `Mode offline` ketika layanan remote gagal.
 - **Pelajaran UX:** fitur AI harus memperlihatkan loading, error yang ramah, batas response, dan status offline agar pengguna tidak mengira semua jawaban selalu berasal dari cloud.
+
+## 10. Bukti Tampilan
+
+Screenshot final dibuat dari Flutter widget golden test dengan surface 393 x 852 px:
+
+- `screenshots/01-clean-notes-widget.png` - halaman utama Clean Notes;
+- `screenshots/02-ai-assistant-widget.png` - halaman AI Assistant.
+
+Capture dilakukan dari widget aplikasi yang sama, menggunakan data note fake dan tanpa API key nyata. Dengan demikian bukti tampilan tidak menimbulkan biaya API dan tetap memperlihatkan UI yang dapat digunakan dalam kondisi awal.
