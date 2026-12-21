@@ -50,7 +50,8 @@ Merefactor project Minggu 5 (Offline Notes) menjadi **Clean Architecture feature
 │                   ├── notes_page.dart
 │                   └── note_detail_page.dart
 ├── test/
-│   ├── clean_arch_test.dart           # 15 test
+│   ├── clean_arch_test.dart           # 13 test
+│   ├── validate_note_test.dart        # 3 test validasi judul
 │   └── widget_test.dart               # 2 test entity
 ├── docs/
 │   └── ai_challenge.md
@@ -168,7 +169,7 @@ rg "abstract class NoteRepository" lib/
 
 ## 8. Pengujian
 
-### Daftar Test (`test/clean_arch_test.dart` + `widget_test.dart`)
+### Daftar Test (`test/clean_arch_test.dart`, `validate_note_test.dart` + `widget_test.dart`)
 
 | Test | Grup | Hasil |
 |---|---|---|
@@ -187,6 +188,9 @@ rg "abstract class NoteRepository" lib/
 | `SyncNotes` gagal → returns failure | SyncNotes use case | Lulus |
 | `Note.dirty` default adalah false | entity | Lulus |
 | `Note.copyWith` mengubah field | entity | Lulus |
+| Judul kosong menghasilkan `ValidationFailure` | AddNote validation | Lulus |
+| Judul hanya spasi ditolak dan repository tidak dipanggil | AddNote validation | Lulus |
+| Judul valid di-trim dan body diteruskan | AddNote validation | Lulus |
 
 ## 9. AI Prompt Challenge
 
