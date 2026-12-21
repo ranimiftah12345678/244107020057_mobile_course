@@ -7,6 +7,8 @@ import 'package:week7_clean/features/notes/domain/usecases/note_usecases.dart';
 
 class _FakeRepo implements NoteRepository {
   bool called = false;
+  String? receivedTitle;
+  String? receivedBody;
 
   @override
   Future<({List<Note> notes, Failure? failure})> fetchNotes() async =>
@@ -18,6 +20,8 @@ class _FakeRepo implements NoteRepository {
     String body = '',
   }) async {
     called = true;
+    receivedTitle = title;
+    receivedBody = body;
     return (
       note: Note(title: title, body: body, updatedAt: DateTime.now()),
       failure: null,
@@ -56,19 +60,24 @@ void main() {
     );
 
     test('whitespace-only title returns ValidationFailure', () async {
-      final result = await AddNote(_FakeRepo()).call(title: '   ');
+      final repo = _FakeRepo();
+      final result = await AddNote(repo).call(title: '   ');
 
       expect(result.failure, isA<ValidationFailure>());
       expect(result.failure!.message, 'Judul tidak boleh kosong');
+      expect(repo.called, isFalse);
     });
 
     test('valid title is passed to repository', () async {
       final repo = _FakeRepo();
-      final result = await AddNote(repo).call(title: 'Catatan valid');
+      final result = await AddNote(repo)
+          .call(title: '  Catatan valid  ', body: 'Isi');
 
       expect(result.failure, isNull);
-      expect(result.note, isNotNull);
+      expect(result.note?.title, 'Catatan valid');
       expect(repo.called, isTrue);
+      expect(repo.receivedTitle, 'Catatan valid');
+      expect(repo.receivedBody, 'Isi');
     });
   });
 }

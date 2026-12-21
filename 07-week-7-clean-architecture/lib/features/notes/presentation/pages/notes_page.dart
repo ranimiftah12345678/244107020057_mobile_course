@@ -38,8 +38,7 @@ class NotesPage extends ConsumerWidget {
                   ),
             loading: () => const SizedBox(
               width: 48,
-              child: Center(
-                  child: CircularProgressIndicator(strokeWidth: 2)),
+              child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
             ),
             error: (e, st) => const SizedBox.shrink(),
           ),
@@ -91,13 +90,17 @@ class NotesPage extends ConsumerWidget {
   }
 
   Future<void> _confirmDelete(
-      BuildContext context, WidgetRef ref, Note note) async {
+    BuildContext context,
+    WidgetRef ref,
+    Note note,
+  ) async {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Hapus catatan?'),
         content: Text(
-            '"${note.title.isEmpty ? '(tanpa judul)' : note.title}" akan dihapus.'),
+          '"${note.title.isEmpty ? '(tanpa judul)' : note.title}" akan dihapus.',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
@@ -148,7 +151,13 @@ class NotesPage extends ConsumerWidget {
               final title = titleCtrl.text.trim();
               final body = bodyCtrl.text.trim();
               Navigator.pop(ctx);
-              await ref.read(noteListProvider.notifier).add(title, body);
+              final failure = await ref
+                  .read(noteListProvider.notifier)
+                  .add(title, body);
+              if (failure != null && context.mounted) {
+                ScaffoldMessenger.of(context)
+                    .showSnackBar(SnackBar(content: Text(failure.message)));
+              }
             },
             child: const Text('Simpan'),
           ),
@@ -171,8 +180,8 @@ class _NoteTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dateStr =
-        DateFormat('dd MMM yyyy, HH:mm').format(note.updatedAt.toLocal());
+    final dateStr = DateFormat('dd MMM yyyy, HH:mm')
+        .format(note.updatedAt.toLocal());
     return ListTile(
       title: Row(
         children: [
@@ -186,8 +195,7 @@ class _NoteTile extends StatelessWidget {
           if (note.dirty)
             Container(
               margin: const EdgeInsets.only(left: 6),
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
               decoration: BoxDecoration(
                 color: Colors.orange.shade700,
                 borderRadius: BorderRadius.circular(8),
@@ -199,11 +207,7 @@ class _NoteTile extends StatelessWidget {
             ),
         ],
       ),
-      subtitle: Text(
-        dateStr,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-      ),
+      subtitle: Text(dateStr, maxLines: 1, overflow: TextOverflow.ellipsis),
       onTap: onTap,
       trailing: IconButton(
         icon: const Icon(Icons.delete_outline),
