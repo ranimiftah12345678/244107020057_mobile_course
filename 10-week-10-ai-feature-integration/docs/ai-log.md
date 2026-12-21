@@ -140,9 +140,12 @@ dart format     -> 0 files changed
 
 ## 10. Bukti Tampilan
 
-Screenshot final dibuat dari Flutter widget golden test dengan surface 393 x 852 px:
+Screenshot final dibuat dari Flutter widget golden test dengan surface 393 x 852 px. Urutannya mengikuti alur utama fitur:
 
 - `screenshots/01-clean-notes-widget.png` - halaman utama Clean Notes;
-- `screenshots/02-ai-assistant-widget.png` - halaman AI Assistant.
+- `screenshots/02-ai-assistant-widget.png` - halaman AI Assistant dengan empty state dan input;
+- `screenshots/03-ai-api-key-dialog.png` - dialog penyimpanan API key melalui secure storage;
+- `screenshots/04-ai-loading.png` - indikator dan label `Memproses...` ketika request masih berjalan;
+- `screenshots/05-ai-offline-fallback.png` - jawaban fallback dengan label `Mode offline`.
 
-Capture dilakukan dari widget aplikasi yang sama, menggunakan data note fake dan tanpa API key nyata. Dengan demikian bukti tampilan tidak menimbulkan biaya API dan tetap memperlihatkan UI yang dapat digunakan dalam kondisi awal.
+Capture dilakukan dari widget aplikasi yang sama, menggunakan fake repository/key store dan tanpa API key nyata. Dengan demikian bukti tampilan tidak menimbulkan biaya API dan memperlihatkan konfigurasi key, proses request, serta perilaku offline tanpa mengekspos data sensitif.

@@ -12,7 +12,7 @@
 - [x] Risiko privasi, biaya, dan error dijelaskan di README.
 - [x] Test tidak membutuhkan API key nyata.
 - [x] `flutter analyze` bersih dan seluruh test lulus.
-- [x] Screenshot halaman utama dan AI Assistant dilampirkan dengan viewport Android.
+- [x] Screenshot alur utama AI dilampirkan dengan viewport Android: halaman utama, empty state, dialog key, loading, dan fallback offline.
 
 ## Risiko Utama
 
@@ -30,3 +30,6 @@ Detail lengkap ada di [`ai-log.md`](ai-log.md) dan [`../README.md`](../README.md
 
 - [`screenshots/01-clean-notes-widget.png`](screenshots/01-clean-notes-widget.png)
 - [`screenshots/02-ai-assistant-widget.png`](screenshots/02-ai-assistant-widget.png)
+- [`screenshots/03-ai-api-key-dialog.png`](screenshots/03-ai-api-key-dialog.png)
+- [`screenshots/04-ai-loading.png`](screenshots/04-ai-loading.png)
+- [`screenshots/05-ai-offline-fallback.png`](screenshots/05-ai-offline-fallback.png)
