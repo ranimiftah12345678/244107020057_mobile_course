@@ -196,13 +196,13 @@ Tanpa API key, aplikasi tetap dapat dijalankan dan memakai fallback lokal saat p
 
 Screenshot dibuat menggunakan Flutter widget golden test pada surface **393 x 852 px**, yang menyerupai ukuran layar Android. Screenshot merender widget aplikasi yang sama dan tidak menggunakan API key nyata.
 
-| No. | Tampilan | Bukti |
+| No. | Tampilan | Screenshot |
 |---:|---|---|
-| 1 | Clean Notes dan akses menuju AI Assistant | [`docs/screenshots/01-clean-notes-widget.png`](docs/screenshots/01-clean-notes-widget.png) |
-| 2 | AI Assistant: empty state dan input pertanyaan | [`docs/screenshots/02-ai-assistant-widget.png`](docs/screenshots/02-ai-assistant-widget.png) |
-| 3 | Dialog penyimpanan API key | [`docs/screenshots/03-ai-api-key-dialog.png`](docs/screenshots/03-ai-api-key-dialog.png) |
-| 4 | Loading state saat request diproses | [`docs/screenshots/04-ai-loading.png`](docs/screenshots/04-ai-loading.png) |
-| 5 | Respons fallback ketika layanan remote gagal | [`docs/screenshots/05-ai-offline-fallback.png`](docs/screenshots/05-ai-offline-fallback.png) |
+| 1 | Clean Notes dan akses menuju AI Assistant | ![Clean Notes](docs/screenshots/01-clean-notes-widget.png) |
+| 2 | AI Assistant: empty state dan input pertanyaan | ![AI Assistant empty state](docs/screenshots/02-ai-assistant-widget.png) |
+| 3 | Dialog penyimpanan API key | ![Dialog API key](docs/screenshots/03-ai-api-key-dialog.png) |
+| 4 | Loading state saat request diproses | ![Loading state](docs/screenshots/04-ai-loading.png) |
+| 5 | Respons fallback ketika layanan remote gagal | ![Fallback offline](docs/screenshots/05-ai-offline-fallback.png) |
 
 Kelima screenshot dibuat dari widget aplikasi yang sama menggunakan golden test pada surface **393 x 852 px**, yang menyerupai ukuran layar Android. Capture tidak memakai API key nyata, koneksi Gemini, atau database produksi. API key pada dialog hanya berupa input uji dan tidak disimpan sebagai artefak repository. Screenshot fallback memperlihatkan label `Mode offline`, sedangkan screenshot loading memperlihatkan indikator dan label `Memproses...` sebelum remote/fallback mengembalikan jawaban.
 
