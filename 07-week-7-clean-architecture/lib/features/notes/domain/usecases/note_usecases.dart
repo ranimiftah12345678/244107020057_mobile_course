@@ -18,14 +18,15 @@ class AddNote {
   Future<({Note? note, Failure? failure})> call({
     required String title,
     String body = '',
-  }) {
-    if (title.trim().isEmpty) {
-      return Future.value((
+  }) async {
+    final normalizedTitle = title.trim();
+    if (normalizedTitle.isEmpty) {
+      return (
         note: null,
         failure: const ValidationFailure('Judul tidak boleh kosong'),
-      ));
+      );
     }
-    return _repository.addNote(title: title, body: body);
+    return _repository.addNote(title: normalizedTitle, body: body);
   }
 }
 

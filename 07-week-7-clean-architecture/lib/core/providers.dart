@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'failures.dart';
 import '../features/notes/data/datasources/local_db.dart';
 import '../features/notes/data/repositories/note_repository_impl.dart';
 import '../features/notes/domain/entities/note.dart';
@@ -42,9 +43,13 @@ class NoteListNotifier extends AsyncNotifier<List<Note>> {
     return result.notes;
   }
 
-  Future<void> add(String title, String body) async {
-    await ref.read(addNoteProvider).call(title: title, body: body);
+  Future<Failure?> add(String title, String body) async {
+    final result = await ref
+        .read(addNoteProvider)
+        .call(title: title, body: body);
+    if (result.failure != null) return result.failure;
     ref.invalidateSelf();
+    return null;
   }
 
   Future<void> delete(int id) async {
@@ -53,8 +58,9 @@ class NoteListNotifier extends AsyncNotifier<List<Note>> {
   }
 }
 
-final noteListProvider =
-    AsyncNotifierProvider<NoteListNotifier, List<Note>>(NoteListNotifier.new);
+final noteListProvider = AsyncNotifierProvider<NoteListNotifier, List<Note>>(
+  NoteListNotifier.new,
+);
 
 // ---------------------------------------------------------------------------
 // Dirty count provider
@@ -62,8 +68,7 @@ final noteListProvider =
 
 final dirtyCountProvider = FutureProvider<int>((ref) async {
   ref.watch(noteListProvider);
-  final result =
-      await ref.read(noteRepositoryProvider).countDirty();
+  final result = await ref.read(noteRepositoryProvider).countDirty();
   return result.count;
 });
 
@@ -86,5 +91,6 @@ class SyncNotifier extends AsyncNotifier<String> {
   }
 }
 
-final syncProvider =
-    AsyncNotifierProvider<SyncNotifier, String>(SyncNotifier.new);
+final syncProvider = AsyncNotifierProvider<SyncNotifier, String>(
+  SyncNotifier.new,
+);
