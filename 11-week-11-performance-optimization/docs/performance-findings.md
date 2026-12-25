@@ -54,5 +54,7 @@ setelah `addNote`, `updateNote`, `deleteNote`, `markAllSynced`, dan `close`.
 - Test `fetchNotes kedua memakai cache dan mutasi menginvalidasi cache`
   memeriksa referensi list yang sama pada cache hit dan referensi baru setelah
   mutasi.
+- `capture_screenshots_test.dart` merender halaman yang sama pada surface
+  393 x 852 dan menghasilkan `before-profile.png` serta `after-profile.png`.
 - Test widget existing untuk empty state tetap lulus setelah ekstraksi widget.
 - Semua regression test Week 10 tetap dipertahankan.

@@ -35,13 +35,17 @@ dipaksakan sebagai perubahan yang tidak relevan.
 flutter pub get
 flutter analyze
 flutter test
+flutter test test/capture_screenshots_test.dart
 dart format --output=none --set-exit-if-changed lib test
 ```
 
 Hasil:
 
 - `flutter analyze`: **PASS — No issues found**.
-- `flutter test`: **PASS — 32 tests passed**.
+- `flutter test`: **PASS — 32 regression tests passed**; capture test menjadi
+  dua test tambahan untuk menghasilkan dua PNG runtime.
+- Widget capture test: membuat screenshot runtime dari widget aplikasi pada
+  surface **393 x 852 px** (`flutter test test/capture_screenshots_test.dart`).
 - Formatter: seluruh file Dart sudah diformat setelah pemeriksaan awal
   menemukan enam file hasil salin yang belum terformat.
 
@@ -58,9 +62,11 @@ flutter pub get
 flutter run
 ```
 
-Untuk profiling gunakan `flutter run --profile` pada device/emulator yang
-memiliki platform project. Skenario pengukuran dan batasan environment dicatat
-di laporan. Artefak visual berada di [`screenshots/`](screenshots/).
+Untuk profiling gunakan `flutter run --profile` pada device/emulator. Project
+sekarang memiliki konfigurasi Windows dan Web; bila Windows Build Tools belum
+lengkap, target Web profile tetap dapat digunakan. Artefak visual berada di
+[`screenshots/`](screenshots/) dan dibuat dari widget runtime yang sama dengan
+test aplikasi.
 
 ## Struktur
 

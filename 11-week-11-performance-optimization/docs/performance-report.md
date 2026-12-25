@@ -16,7 +16,7 @@ mengubah kontrak domain.
 | Pembacaan notes | `fetchNotes()` query dan parse SQLite setiap dipanggil. | Cache hit mengembalikan list immutable; mutasi melakukan invalidasi. | Test cache lulus; identitas list sama pada cache hit dan berbeda sesudah add. |
 | List | Sudah memakai builder. | Dipertahankan sebagai `ListView.separated`. | Review kode `_NotesList`. |
 
-## Profiling DevTools
+## Profiling DevTools dan screenshot runtime
 
 Pengukuran ideal dilakukan dengan:
 
@@ -27,18 +27,26 @@ flutter run --profile
 Kemudian rekam skenario pada `docs/performance-findings.md` di tab Performance
 dan bandingkan frame chart, UI timeline, serta Memory/Heap Snapshot.
 
-Pada environment pemeriksaan ini, perintah `flutter run -d windows --profile`
-berhenti dengan pesan **No Windows desktop project configured** karena folder
-Week 11 memang hanya membawa `lib/`, `test/`, dan konfigurasi package dari
-source Week 10. Karena itu laporan tidak mengarang frame time, jank count, atau
-heap size. File screenshot submission diberi label keterbatasan capture, bukan
-diklaim sebagai Flame Chart DevTools nyata.
+Project Week 11 sekarang sudah memiliki konfigurasi Windows dan Web melalui
+`flutter create --platforms=windows,web`. Pada mesin pengerjaan, Windows
+profile build memerlukan komponen Visual Studio C++ yang belum tersedia, jadi
+target Web profile digunakan sebagai alternatif yang dapat dijalankan.
+
+`screenshots/before-profile.png` dan `screenshots/after-profile.png` dibuat
+oleh `test/capture_screenshots_test.dart` menggunakan
+`RenderRepaintBoundary.toImage()` pada widget `NotesPage` yang sama. Keduanya
+adalah bukti tampilan runtime baseline dan optimized pada surface 393 x 852,
+bukan Flame Chart DevTools. Metrik frame time, jank count, dan heap size tetap
+tidak ditulis sebagai angka karena belum diekspor dari sesi DevTools nyata.
 
 ## Bukti automated checks
 
 ```text
 flutter analyze  -> PASS (No issues found)
-flutter test     -> PASS (32 tests passed)
+flutter test     -> PASS (32 regression tests + 2 capture tests)
+flutter build web --profile -> PASS (JavaScript profile build)
+widget capture   -> `flutter test test/capture_screenshots_test.dart`
+                    generates 2 runtime PNG files at 393 x 852
 ```
 
 Test tambahan paling langsung untuk optimasi adalah:

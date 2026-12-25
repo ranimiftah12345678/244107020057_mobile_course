@@ -15,10 +15,21 @@
 3. Simpan Flame Chart sebagai `screenshots/after-profile.png`.
 4. Bandingkan rebuild, UI timeline, serta heap snapshot.
 
+## Screenshot runtime
+
+`test/capture_screenshots_test.dart` merender `NotesPage` pada surface 393 x
+852 px dan menyimpan hasil `RenderRepaintBoundary.toImage()` ke:
+
+- `screenshots/before-profile.png` — daftar baseline dengan beberapa notes dan
+  dirty count.
+- `screenshots/after-profile.png` — daftar Week 11 setelah optimasi dengan
+  cache/rebuild separation pada kode produksi.
+
+Screenshot ini adalah bukti visual runtime, bukan screenshot Flame Chart.
+
 ## Catatan kejujuran pengukuran
 
-Environment saat pengerjaan tidak memiliki platform project untuk menjalankan
-Windows profile (`No Windows desktop project configured`). Screenshot di folder
-submission hanya merupakan capture status keterbatasan environment. Angka
-frame/heap boleh ditambahkan setelah benar-benar dibaca dari DevTools pada
-device; laporan ini sengaja tidak membuat angka sintetis.
+Windows profile membutuhkan workload C++ Visual Studio yang belum tersedia.
+Target Web profile dapat dipakai untuk membuka DevTools Performance. Angka
+frame/heap hanya boleh ditambahkan setelah benar-benar dibaca dari DevTools
+pada device; laporan ini sengaja tidak membuat angka sintetis.
