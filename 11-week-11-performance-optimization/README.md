@@ -76,3 +76,14 @@ test/        unit, widget, repository, dan AI regression tests
 docs/        temuan, laporan, dan panduan profiling
 screenshots/ bukti visual before/after
 ```
+
+## Status Laporan
+
+| Pemeriksaan | Status | Catatan |
+|---|---|---|
+| Ekstraksi widget dan `const` | Selesai | Widget lebih terisolasi |
+| Riverpod subscription lebih sempit | Selesai | `select` dan provider spesifik |
+| Repository read-through cache | Selesai | Cache diinvalidasi setelah mutasi |
+| `flutter analyze` | PASS menurut laporan | No issues found |
+| `flutter test` | PASS menurut laporan | 32 regression test tercatat lulus |
+| Profiling device | Terdokumentasi | Jalankan profile build untuk data terbaru |

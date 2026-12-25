@@ -42,3 +42,17 @@ Jalankan perintah berikut pada terminal:
 flutter doctor
 flutter devices
 flutter run
+```
+
+## Status Laporan
+
+| Pemeriksaan | Status | Catatan |
+|---|---|---|
+| Konfigurasi Flutter dan perangkat | Terdokumentasi | Perintah `flutter doctor` dan `flutter devices` tersedia |
+| Aplikasi Profil Mahasiswa | Selesai | Widget dasar dan layout dijelaskan |
+| Uji otomatis | Belum diverifikasi ulang | Test tersedia di `test/widget_test.dart` |
+
+## Kesimpulan
+
+Week 1 menghasilkan aplikasi Profil Mahasiswa sebagai latihan dasar Flutter,
+Dart, widget, layout, hot reload, dan alur menjalankan project.

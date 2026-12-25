@@ -239,3 +239,13 @@ Cast `fromJson` yang tidak aman null diganti pola defensif. `FutureProvider.fami
 ## 11. Kesimpulan
 
 Pada minggu ini saya membangun aplikasi yang mengambil data dari REST API menggunakan Dio + Riverpod dengan repository pattern. Praktikum ini memperjelas pentingnya memisahkan layer data dari UI, cara kerja `AsyncValue` dalam memodelkan loading/error/success, dan bagaimana pagination dengan guard request ganda mencegah duplikasi request. AI Challenge membantu merancang `Comment` layer, namun perbaikan signifikan pada null-safety cast, cakupan error, dan struktur provider tetap diperlukan.
+
+## Status Laporan
+
+| Pemeriksaan | Status | Catatan |
+|---|---|---|
+| Implementasi Posts API dan repository | Selesai | Dio dipisahkan dari UI melalui repository |
+| Loading, error, empty, success | Terdokumentasi | Skenario dan screenshot tersedia |
+| Pagination dan detail komentar | Selesai | Termasuk guard request ganda |
+| Unit/widget test | Lulus menurut laporan | Daftar skenario tercantum pada bagian Pengujian |
+| API remote | Bergantung environment | Membutuhkan koneksi ke JSONPlaceholder saat dijalankan manual |

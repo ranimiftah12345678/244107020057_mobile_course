@@ -129,3 +129,14 @@ AI dipakai sebagai reviewer awal, bukan pengganti reviewer teman. Prompt, verifi
 ## Kesimpulan
 
 Week 7 sudah memiliki validasi judul, test, penanganan error sampai UI, dan bukti pemeriksaan mesin. Week 8 mendokumentasikan alur Issue → PR → peer review → perbaikan → PR lanjutan → merge, termasuk keterbatasan proses yang benar-benar terjadi.
+
+## Status Laporan
+
+| Pemeriksaan | Status | Catatan |
+|---|---|---|
+| Audit repository dan branch | Selesai | `main`, `develop`, feature/fix branch dicatat |
+| Issue dan Pull Request | Selesai | Issue #1, PR #2, dan PR #4 terdokumentasi |
+| Peer review dan tindak lanjut | Selesai dengan catatan | Keterbatasan proses review dicatat terbuka |
+| `flutter analyze` | PASS menurut laporan | No issues found |
+| `flutter test` | PASS menurut laporan | 18/18 test lulus |
+| Re-review formal setelah PR lanjutan | Belum lengkap | Dicatat sebagai keterbatasan proses |

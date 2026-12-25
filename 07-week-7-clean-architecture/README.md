@@ -216,3 +216,13 @@ Untuk tim kecil/individu: setiap tambahan abstraksi = tambahan file, tambahan te
 
 **Perbedaan entity vs model:**
 Entity adalah representasi konsep bisnis yang stabil — tidak berubah meski storage engine berganti dari SQLite ke Hive. Model adalah representasi data storage yang spesifik terhadap format penyimpanan. Memisahkan keduanya memungkinkan ganti storage engine tanpa mengubah domain.
+
+## Status Laporan
+
+| Pemeriksaan | Status | Catatan |
+|---|---|---|
+| Pemisahan presentation, domain, data | Selesai | Struktur feature-first dan dependency rule dijelaskan |
+| Entity/repository/use case | Selesai | Kontrak repository berada di domain |
+| Verifikasi dependency rule | Terdokumentasi | Perintah `rg` dan hasil yang diharapkan dicatat |
+| Test | 18/18 tercatat lulus | Hasil terbaru dirujuk pada laporan Week 8 |
+| Database/device production | Belum menjadi fokus | Test repository memakai SQLite in-memory |

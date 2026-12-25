@@ -215,3 +215,14 @@ FCM registration token berubah saat: app reinstall, clear data, restore backup, 
 
 **Bagian mana dari draf AI yang ditolak?**
 AI menyarankan menambahkan `firebase_core` dan `firebase_messaging` sebagai dependensi. Ini dihapus karena membutuhkan `google-services.json` yang tidak tersedia tanpa akun Firebase sungguhan. Simulasi FCM lewat dialog lebih sesuai untuk codelab tanpa backend nyata.
+
+## Status Laporan
+
+| Pemeriksaan | Status | Catatan |
+|---|---|---|
+| Mock authentication dan route guard | Selesai | Login, logout, refresh, dan redirect terdokumentasi |
+| Secure token storage | Selesai secara desain | Menggunakan `flutter_secure_storage` |
+| Auto-refresh interceptor | Selesai secara desain | Retry satu kali saat status 401 |
+| Simulasi FCM/deep link | Selesai | Mencakup tiga app state secara dokumentasi |
+| Test | 14 test tercatat lulus | Route, token, auth, payload, dan model |
+| Firebase/FCM produksi | Tidak diterapkan | Simulasi digunakan karena konfigurasi Firebase tidak tersedia |

@@ -231,3 +231,14 @@ Dependency injection via constructor — test dapat menyuntikkan `inMemoryDataba
 
 **Kapan memilih Drift daripada sqflite?**  
 Drift lebih cocok ketika: (1) schema punya banyak tabel dengan relasi kompleks, (2) butuh type-safe query tanpa menulis SQL manual, (3) tim besar yang perlu auto-migration saat schema berubah. Untuk CRUD sederhana seperti notes app ini, sqflite lebih minimal dan mudah dipahami.
+
+## Status Laporan
+
+| Pemeriksaan | Status | Catatan |
+|---|---|---|
+| SharedPreferences untuk preferensi | Selesai | Tema dan waktu terakhir dibuka |
+| SQLite CRUD dan dirty flag | Selesai | Repository dan struktur tabel dijelaskan |
+| Simulasi sync | Selesai | `markAllSynced()` mengubah dirty menjadi 0 |
+| Offline-first | Selesai secara desain | Startup membaca database lokal tanpa HTTP |
+| Test | 14 test tercatat lulus | Model, repository in-memory, dan provider |
+| Pengujian device terbaru | Belum diverifikasi ulang | Jalankan command Flutter pada device target |
