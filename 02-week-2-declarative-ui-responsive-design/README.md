@@ -7,7 +7,7 @@
 | **Kelas** | TI_3F |
 | **Mata Kuliah** | Pemrograman Mobile |
 | **Program Studi** | Teknik Informatika, Politeknik Negeri Malang |
-| **Tanggal** | Desember 2026 |
+| **Tanggal** | [ISI TANGGAL] |
 
 ## 1. Tujuan
 
@@ -34,7 +34,7 @@ Membangun halaman **Academic Overview**, sebuah dashboard mahasiswa yang:
 - Flutter (Material 3) dan Dart
 - Widget utama: `LayoutBuilder`, `GridView.count`, `Card`, `CupertinoSwitch`, `Semantics`, `ExcludeSemantics`
 - Testing: `flutter_test`
-- Perangkat uji: Android M2101K7BNY dan pengujian ukuran layar melalui `tester.view`
+- Perangkat uji: [ISI: misal HP Android M2101K7BNY]
 
 ## 4. Hasil Praktikum
 
@@ -183,10 +183,8 @@ AI dipakai setelah implementasi mandiri selesai, hanya untuk membandingkan alter
 
 **Ringkasan output:** `GridView` lebih ringkas dan hanya merender item yang terlihat, tetapi tinggi kartu terikat `childAspectRatio` sehingga berisiko saat font diperbesar. `LayoutBuilder` + `Column` mengikuti isi kartu dan lebih aman untuk font besar, tetapi kodenya lebih panjang dan scroll harus dibuat manual.
 
-**Keputusan:** Diterima sebagian; implementasi tetap memakai `GridView.count`.
-**Alasan teknis:** Dashboard hanya berisi empat kartu dengan isi relatif pendek,
-sehingga `GridView.count` lebih sederhana. Risiko keterbatasan tinggi kartu saat
-font diperbesar dicatat sebagai area pengujian lanjutan.
+**Keputusan:** [ISI: misal diterima sebagian, tetap memakai `GridView.count`].
+**Alasan teknis:** [ISI: misal dashboard hanya berisi 4 kartu dengan isi pendek, sehingga `GridView.count` lebih sederhana; risiko font besar dicatat].
 
 ### Prompt 2: Penguatan konsep
 
@@ -214,11 +212,8 @@ font diperbesar dicatat sebagai area pengujian lanjutan.
 2. **Aksesibilitas:** AI mengoreksi saran awalnya. `mainAxisExtent` tetap tidak ikut membesar saat font diperbesar, sehingga tidak lebih baik dari `childAspectRatio` untuk kasus font besar. Alternatif yang lebih kuat adalah menskalakan tinggi dengan `MediaQuery.textScalerOf(context)` atau memakai versi `Column`.
 3. **Ketersediaan widget:** `LayoutBuilder`, `GridView.count`, `CupertinoSwitch`, `Semantics`, dan `ExcludeSemantics` tersedia di Flutter stabil. `TextScaler` membutuhkan Flutter 3.16 atau lebih baru.
 
-**Keputusan:** Rekomendasi AI diterima sebagai bahan evaluasi, tetapi tidak
-diterapkan mentah-mentah.
-**Alasan teknis:** `LayoutBuilder`, `GridView.count`, dan breakpoint 700 sudah
-memenuhi kebutuhan dashboard; perubahan layout harus tetap diverifikasi terhadap
-responsiveness dan aksesibilitas.
+**Keputusan:** [ISI]
+**Alasan teknis:** [ISI]
 
 ### Bukti verifikasi
 
@@ -226,7 +221,7 @@ responsiveness dan aksesibilitas.
 |---|---|
 | Lebar layar di bawah 700 (HP portrait) | 1 kolom |
 | Lebar layar di atas 700 (HP landscape) | 2 kolom |
-| Font sistem diperbesar ke maksimum | Belum diukur secara formal; perlu uji manual tambahan |
+| Font sistem diperbesar ke maksimum | [ISI: overflow atau tidak] |
 | `flutter analyze` | No issues found |
 | `flutter test` | All tests passed |
 
@@ -235,18 +230,6 @@ responsiveness dan aksesibilitas.
 ![Bukti AI Prompt Challenge 2](screenshots/12.jpg)
 
 **Temuan verifikasi:** Rekomendasi AI tidak diterapkan mentah-mentah. Saran `mainAxisExtent` tetap dikoreksi oleh AI sendiri saat diaudit, sehingga kode `GridView.count` dipertahankan. 
-
-## Status Laporan
-
-| Pemeriksaan | Status | Bukti |
-|---|---|---|
-| Dashboard responsive satu kolom | PASS menurut laporan | Widget test dan screenshot layar sempit |
-| Dashboard responsive dua kolom | PASS menurut laporan | Widget test dan screenshot layar lebar |
-| Toggle tema terang/gelap | Terdokumentasi | Eksperimen dan screenshot tema |
-| Aksesibilitas dasar | Terdokumentasi | `Semantics` dan `ExcludeSemantics` |
-| `flutter analyze` | PASS menurut catatan praktikum | Screenshot `flutter-analyze.png` |
-| `flutter test` | PASS menurut catatan praktikum | Screenshot `flutter-test.png` |
-| Font maksimum/accessibility stress test | Belum diverifikasi formal | Perlu uji tambahan |
 
 ## 9. Refleksi
 

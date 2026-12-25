@@ -179,14 +179,3 @@ Hasil AI diuji dan diintegrasikan dengan alur aplikasi, termasuk provider statis
 ## 9. Kesimpulan
 
 Pada minggu ini saya membangun aplikasi ToDo dengan navigasi GoRouter dan state management Riverpod. Praktikum ini memperjelas perbedaan `ref.watch` dan `ref.read`, pentingnya state yang immutable, serta bagaimana `AsyncValue` menyederhanakan penanganan loading, error, dan success. Saya menambahkan detail tugas, filter melalui provider turunan, dan test untuk navigasi serta state async. Pemeriksaan screenshot juga menunjukkan beberapa kekurangan UI pesan error yang masih perlu ditindaklanjuti.
-
-## Status Laporan
-
-| Pemeriksaan | Status | Catatan |
-|---|---|---|
-| Navigation dan route detail | Selesai | GoRouter dan `StatefulShellRoute` digunakan |
-| ToDo state management | Selesai | Notifier immutable dan provider turunan |
-| Async loading/error/success | Selesai | StatsPage memakai AsyncNotifier |
-| Unit/widget test | PASS menurut laporan | 7 test lulus pada implementasi refactoring |
-| Persistence lintas restart | Belum diterapkan | State masih berada di memori |
-| Perbaikan UI error | Catatan tindak lanjut | Prefix `Bad state:` dan padding masih dicatat sebagai kekurangan |
