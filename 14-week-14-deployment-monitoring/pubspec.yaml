@@ -1,0 +1,19 @@
+name: week14_deployment_monitoring
+description: "Week 14 - Deployment and Monitoring"
+publish_to: none
+version: 1.2.0+15
+
+environment:
+  sdk: ^3.13.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
