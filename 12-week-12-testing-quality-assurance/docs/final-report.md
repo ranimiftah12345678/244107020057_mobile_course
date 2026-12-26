@@ -113,10 +113,10 @@ tidak bergantung pada SQLite atau API remote.
 | Daftar notes sebelum runtime | [`screenshots/before-profile.png`](../screenshots/before-profile.png) |
 | Daftar notes sesudah runtime | [`screenshots/after-profile.png`](../screenshots/after-profile.png) |
 
-Kedua gambar dibuat melalui capture widget pada surface 393 x 852 px. Aplikasi
-Week 12 juga berhasil dijalankan sebagai Web Server untuk inspeksi Chrome, tetapi
-capture Chrome headless tidak menghasilkan file PNG pada environment ini. Tidak
-ada gambar tambahan yang dibuat secara sintetis.
+Kedua gambar dibuat melalui capture runtime Web pada viewport 393 x 852 px di
+Microsoft Edge. Golden test tetap tersedia sebagai pengujian widget terpisah.
+Browser memakai fallback repository in-memory karena SQLite native tidak tersedia
+langsung di Web; tidak ada gambar sintetis yang digunakan.
 
 ## 7. Analisis risiko
 

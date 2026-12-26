@@ -1,7 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/foundation.dart';
 
 import '../features/notes/data/datasources/local_db.dart';
 import '../features/notes/data/repositories/note_repository_impl.dart';
+import '../features/notes/data/repositories/web_note_repository.dart';
 import '../features/notes/domain/entities/note.dart';
 import '../features/notes/domain/repositories/note_repository.dart';
 import '../features/notes/domain/usecases/note_usecases.dart';
@@ -12,6 +14,7 @@ import '../features/notes/domain/usecases/search_notes.dart';
 // ---------------------------------------------------------------------------
 
 final noteRepositoryProvider = Provider<NoteRepository>((ref) {
+  if (kIsWeb) return WebNoteRepository();
   return NoteRepositoryImpl(openDb: openNotesDb);
 });
 

@@ -44,8 +44,8 @@ Hasil:
 - `flutter analyze`: **PASS — No issues found**.
 - `flutter test`: **PASS — 32 regression tests passed**; capture test menjadi
   dua test tambahan untuk menghasilkan dua PNG runtime.
-- Widget capture test: membuat screenshot runtime dari widget aplikasi pada
-  surface **393 x 852 px** (`flutter test test/capture_screenshots_test.dart`).
+- Widget capture test: menguji render widget pada surface **393 x 852 px**.
+  Screenshot praktikum pada README ini diambil dari Web release Microsoft Edge.
 - Formatter: seluruh file Dart sudah diformat setelah pemeriksaan awal
   menemukan enam file hasil salin yang belum terformat.
 
@@ -70,16 +70,17 @@ test aplikasi.
 
 ## Dokumentasi Screenshot Praktikum
 
-Screenshot berikut merupakan bukti visual runtime yang dipakai untuk
-membandingkan kondisi sebelum dan sesudah optimasi pada surface 393 x 852 px.
+Screenshot berikut merupakan bukti visual runtime Microsoft Edge pada viewport
+portrait **393 x 852 px** untuk membandingkan kondisi sebelum dan sesudah sync.
 
 | Kondisi | Screenshot | Keterangan |
 |---|---|---|
 | Sebelum optimasi | ![Before profile](screenshots/before-profile.png) | Daftar notes dengan status dirty dan badge sync |
 | Sesudah optimasi | ![After profile](screenshots/after-profile.png) | Daftar notes setelah optimasi widget dan repository cache |
 
-Screenshot dibuat dari widget aplikasi yang sama dengan test capture. Profiling
-CPU dan memori tetap perlu dijalankan pada device/emulator menggunakan
+Screenshot dibuat dari Web release dengan fallback repository in-memory khusus
+browser; Android/desktop tetap menggunakan SQLite. Profiling CPU dan memori tetap
+perlu dijalankan pada device/emulator menggunakan
 `flutter run --profile` untuk memperoleh angka runtime yang spesifik.
 
 ## Struktur
