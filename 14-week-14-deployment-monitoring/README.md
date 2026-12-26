@@ -61,17 +61,13 @@ flutter run -d chrome
 
 ## 6. Dokumentasi Screenshot Praktikum
 
-Aplikasi berhasil disiapkan untuk dijalankan pada Chrome/Web. Dashboard menampilkan
-kandidat beta, metrik kesehatan, triage issue, dan peringatan privasi. Angka pada
-tampilan merupakan data demo untuk latihan UI dan tidak diklaim sebagai bukti
-dashboard Firebase atau Play Console yang sebenarnya.
+![Release monitoring dashboard di Microsoft Edge](screenshots/edge-release-monitor.png)
 
-Capture PNG dari Chrome tidak dapat disimpan pada environment ini: mode headless
-Chrome gagal menulis file, `flutter screenshot` tidak mendukung device Chrome,
-dan percobaan capture window terhalang keterbatasan resource Windows. File yang
-tidak valid tidak dipertahankan dan tidak dirujuk sebagai bukti. Screenshot dapat
-diambil ulang secara manual dari window Chrome setelah menjalankan perintah pada
-bagian Cara Menjalankan.
+Aplikasi berhasil dibangun sebagai Web release, dilayani secara lokal, dan
+dijalankan pada Microsoft Edge. Dashboard menampilkan kandidat beta, metrik
+kesehatan, triage issue, dan peringatan privasi. Angka pada tampilan merupakan
+data demo untuk latihan UI dan tidak diklaim sebagai bukti dashboard Firebase atau
+Play Console yang sebenarnya.
 
 ## 7. Pengujian
 
@@ -80,7 +76,9 @@ bagian Cara Menjalankan.
 | `dart format --output=none --set-exit-if-changed lib test` | PASS |
 | `flutter analyze --fatal-infos` | PASS — no issues found |
 | `flutter test` | PASS — 1 widget test |
-| `flutter run -d chrome` | Berhasil disiapkan; capture PNG terblokir oleh environment |
+| `flutter build web --release` | PASS |
+| `flutter run -d edge` (debug) | Terblokir koneksi DWDS pada environment |
+| Web release + Microsoft Edge | PASS — screenshot tersedia |
 
 ## 8. Deployment dan Monitoring Nyata
 

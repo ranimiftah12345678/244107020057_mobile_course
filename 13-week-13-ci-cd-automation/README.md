@@ -65,16 +65,11 @@ push/pull request ke `main` atau secara manual melalui `workflow_dispatch`.
 
 ## 6. Dokumentasi Screenshot Praktikum
 
-Aplikasi berhasil dijalankan dengan `flutter run -d chrome` dan halaman Web
-berhasil dilayani oleh Web Server pada port praktikum. Dashboard menampilkan
-pipeline demo, satu widget test project, versi `1.2.0+15`, serta target artefak APK
-dan AAB sebagai target workflow.
+![Dashboard CI/CD di Microsoft Edge](screenshots/edge-ci-dashboard.png)
 
-Capture PNG dari Chrome tidak dapat disimpan pada environment ini: mode headless
-Chrome gagal menulis file dan `flutter screenshot` memang belum mendukung device
-Chrome. File capture yang salah tidak dipertahankan dan tidak dirujuk sebagai
-bukti. Screenshot dapat diambil ulang secara manual dari window Chrome setelah
-menjalankan perintah pada bagian Cara Menjalankan.
+Aplikasi berhasil dibangun sebagai Web release, dilayani secara lokal, dan
+dijalankan pada Microsoft Edge. Screenshot menampilkan pipeline demo, satu widget
+test project, versi `1.2.0+15`, serta target artefak APK dan AAB.
 
 ## 7. Pengujian
 
@@ -83,7 +78,9 @@ menjalankan perintah pada bagian Cara Menjalankan.
 | `dart format --output=none --set-exit-if-changed lib test` | PASS |
 | `flutter analyze --fatal-infos` | PASS — no issues found |
 | `flutter test` | PASS — 1 widget test |
-| `flutter run -d chrome` | Berhasil start; capture PNG terblokir oleh environment |
+| `flutter build web --release` | PASS |
+| `flutter run -d edge` (debug) | Terblokir koneksi DWDS pada environment |
+| Web release + Microsoft Edge | PASS — screenshot tersedia |
 
 Workflow juga mendefinisikan `flutter build apk --release` dan
 `flutter build appbundle --release`. Artefak tersebut hanya dinyatakan tersedia
