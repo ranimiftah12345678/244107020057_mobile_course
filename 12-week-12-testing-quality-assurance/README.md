@@ -92,6 +92,21 @@ Integration test tetap disediakan dan siap dijalankan pada emulator Android atau
 perangkat fisik. Eksekusi pada Windows memerlukan Developer Mode serta
 toolchain desktop yang sesuai.
 
+## Dokumentasi Screenshot Praktikum
+
+Screenshot visual Week 12 memakai surface 393 x 852 px dan digunakan sebagai
+bukti golden/runtime untuk memeriksa tampilan daftar notes.
+
+| Kondisi | Screenshot | Keterangan |
+|---|---|---|
+| Sebelum runtime | ![Before profile](screenshots/before-profile.png) | Daftar dengan beberapa notes dirty dan status sinkronisasi |
+| Sesudah runtime | ![After profile](screenshots/after-profile.png) | Daftar setelah runtime dengan satu note |
+
+Screenshot ini berasal dari `test/capture_screenshots_test.dart`. Aplikasi juga
+berhasil dibangun sebagai Web Server untuk inspeksi manual pada Chrome; namun
+Chrome headless pada environment ini tidak berhasil menyimpan capture tambahan.
+Karena itu hanya screenshot yang benar-benar tersedia yang dicantumkan di sini.
+
 ## Struktur
 
 ```text

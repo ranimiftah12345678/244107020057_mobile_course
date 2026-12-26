@@ -68,6 +68,20 @@ lengkap, target Web profile tetap dapat digunakan. Artefak visual berada di
 [`screenshots/`](screenshots/) dan dibuat dari widget runtime yang sama dengan
 test aplikasi.
 
+## Dokumentasi Screenshot Praktikum
+
+Screenshot berikut merupakan bukti visual runtime yang dipakai untuk
+membandingkan kondisi sebelum dan sesudah optimasi pada surface 393 x 852 px.
+
+| Kondisi | Screenshot | Keterangan |
+|---|---|---|
+| Sebelum optimasi | ![Before profile](screenshots/before-profile.png) | Daftar notes dengan status dirty dan badge sync |
+| Sesudah optimasi | ![After profile](screenshots/after-profile.png) | Daftar notes setelah optimasi widget dan repository cache |
+
+Screenshot dibuat dari widget aplikasi yang sama dengan test capture. Profiling
+CPU dan memori tetap perlu dijalankan pada device/emulator menggunakan
+`flutter run --profile` untuk memperoleh angka runtime yang spesifik.
+
 ## Struktur
 
 ```text

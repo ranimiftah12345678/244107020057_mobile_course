@@ -106,6 +106,18 @@ tidak bergantung pada SQLite atau API remote.
 - API Gemini tidak dipanggil pada test.
 - Coverage, build, dan cache generated diabaikan oleh `.gitignore`.
 
+## 6A. Bukti screenshot praktikum
+
+| Bukti | File |
+|---|---|
+| Daftar notes sebelum runtime | [`screenshots/before-profile.png`](../screenshots/before-profile.png) |
+| Daftar notes sesudah runtime | [`screenshots/after-profile.png`](../screenshots/after-profile.png) |
+
+Kedua gambar dibuat melalui capture widget pada surface 393 x 852 px. Aplikasi
+Week 12 juga berhasil dijalankan sebagai Web Server untuk inspeksi Chrome, tetapi
+capture Chrome headless tidak menghasilkan file PNG pada environment ini. Tidak
+ada gambar tambahan yang dibuat secara sintetis.
+
 ## 7. Analisis risiko
 
 | Risiko | Mitigasi |
